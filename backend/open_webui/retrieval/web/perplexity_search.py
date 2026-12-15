@@ -2,7 +2,7 @@ import logging
 from typing import Literal, Optional
 
 import requests
-from open_webui.env import VERSION
+from open_webui.env import ENABLE_FORWARD_USER_INFO_HEADERS, VERSION
 from open_webui.retrieval.web.main import SearchResult, get_filtered_results
 from open_webui.utils.headers import include_user_info_headers
 
@@ -47,8 +47,8 @@ def search_perplexity_search(
             'X-Pplx-Integration': f'open-webui/{VERSION}',
         }
 
-        # Forward user info headers if user is provided
-        if user is not None:
+        # Forward user info headers only when explicitly enabled and a user is provided
+        if ENABLE_FORWARD_USER_INFO_HEADERS and user:
             headers = include_user_info_headers(headers, user)
 
         # Make the API request
